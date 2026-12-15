@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+permalink: /vlogs/
+title: Vlogs
+description: Vlogs by Manish Ter, a digital marketing specialist in London.
+---
+{%- set crumbs = [{ "name": "Vlogs" }] -%}
+{%- set plats = collections.vlogs | platforms -%}
+<section class="page-head"><div class="wrap rv">
+  {% include "partials/crumbs.njk" %}
+  <h1>Vlogs</h1>
+  <p class="lead">Videos from my channels, all in one place.</p>
+</div></section>
+<section class="vlist"><div class="wrap">
+{%- if collections.vlogs.length %}
+  {%- if plats.length > 1 %}
+  <div class="vfilter" id="vfilter" role="group" aria-label="Filter vlogs by platform"><button type="button" data-p="all" aria-pressed="true">All</button>{% for p in plats %}<button type="button" data-p="{{ p | lower }}" aria-pressed="false">{{ p }}</button>{% endfor %}</div>
+  {%- endif %}
+  <div class="vgrid">
+    {%- for v in collections.vlogs %}
+    {% include "partials/vlog-card.njk" %}
+    {%- endfor %}
+  </div>
+{%- else %}
+  <div class="empty rv"><b>First vlog coming soon.</b><p>Follow along on <a href="{{ profile.instagram }}" target="_blank" rel="noopener">Instagram</a> and <a href="{{ profile.facebook }}" target="_blank" rel="noopener">Facebook</a> in the meantime.</p></div>
+{%- endif %}
+</div></section>

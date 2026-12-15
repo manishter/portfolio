@@ -1,0 +1,9 @@
+<div class="fab off" id="fab">
+  <div class="fab-list" id="fabList">
+    <a href="mailto:{{ profile.email }}" data-copy="{{ profile.email }}" aria-label="Email {{ profile.email }}" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-mail"/></svg>Email</a>
+    <a href="{{ profile.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-brief"/></svg>LinkedIn</a>
+    <a href="{{ profile.instagram }}" target="_blank" rel="noopener" aria-label="Instagram" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-cam"/></svg>Instagram</a>
+    <a href="{{ profile.facebook }}" target="_blank" rel="noopener" aria-label="Facebook" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-people"/></svg>Facebook</a>
+  </div>
+  <button type="button" class="fab-btn" id="fabBtn" aria-expanded="false" aria-controls="fabList"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chat"/></svg>Say hi</button>
+</div>

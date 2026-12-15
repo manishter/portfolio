@@ -1,0 +1,30 @@
+{%- set crumbs = [{ "name": "Projects", "url": "/projects/" }, { "name": title }] -%}
+<section class="page-head"><div class="wrap rv">
+  {% include "partials/crumbs.njk" %}
+  <span class="pill"><i></i>{{ status }}{% if since %} since {{ since }}{% endif %} · {{ kind }}</span>
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ summary }}</p>
+  {%- if link %}
+  <div class="ctas"><a class="btn lime mag" href="{{ link }}" target="_blank" rel="noopener"><span>{{ link_label or "Visit" }} ↗</span><span aria-hidden="true">{{ link_label or "Visit" }} ↗</span></a></div>
+  {%- endif %}
+</div></section>
+<section class="ppage"><div class="wrap">
+  {%- set pr = { "data": { "title": title, "mock": mock, "cover": cover } } %}
+  <div class="pvis rv">{% include "partials/project-visual.njk" %}</div>
+  <div class="rv">
+  {%- set s = { "problem": problem, "did": built, "didLabel": "What I built", "headline": result_headline, "note": result_note, "text": result_text, "hTag": "h2" } %}
+  {% include "partials/story.njk" %}
+  </div>
+  {%- if (calls and calls.length) or (stack and stack.length) %}
+  <div class="wg rv">
+    {%- if calls and calls.length %}<div><h2 class="lbl">Calls I made</h2><ul class="calls">{% for c in calls %}<li><b>{{ c.title }}</b> {{ c.text }}</li>{% endfor %}</ul></div>{% endif %}
+    {%- if stack and stack.length %}<div><h2 class="lbl">Built with</h2><div class="chips">{% for t in stack %}<span>{{ t }}</span>{% endfor %}</div></div>{% endif %}
+  </div>
+  {%- endif %}
+  {% include "partials/proof.njk" %}
+  {%- if content | trim %}<div class="prose rv">{{ content | safe }}</div>{% endif %}
+  {%- set others = collections.projects | excludeUrl(page.url) | head(2) %}
+  {%- if others.length %}
+  <div class="more-sec"><h2 class="h3">More projects</h2><div class="pj">{% for pr in others %}{% include "partials/project-card.njk" %}{% endfor %}</div></div>
+  {%- endif %}
+</div></section>

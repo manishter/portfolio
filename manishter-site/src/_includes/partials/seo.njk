@@ -1,0 +1,54 @@
+{#- Search and social tags for every page. Pages can set: title, description, ogImage, noindex. -#}
+{%- set pTitle = (title ~ " | " ~ profile.name) if title else (profile.name ~ " | " ~ profile.headline) -%}
+{%- set pDesc = description or summary or profile.description -%}
+{%- set pUrl = site.url ~ page.url -%}
+{%- set vlogThumbUrl = ({ "thumbnail": thumbnail, "video_url": video_url } | vlogThumb) if entryType == "vlog" else "" -%}
+{%- set pImg = (ogImage or vlogThumbUrl or cover or site.ogImage) | absUrl -%}
+{%- set emptyVlogs = page.url == "/vlogs/" and not collections.vlogs.length -%}
+<title>{{ pTitle }}</title>
+<meta name="description" content="{{ pDesc }}">
+<link rel="canonical" href="{{ pUrl }}">
+{% if noindex or emptyVlogs %}<meta name="robots" content="noindex">{% endif %}
+<meta name="author" content="{{ profile.name }}">
+{%- if entryType == "vlog" %}{% set ogType = "video.other" %}{% elif page.url == "/" %}{% set ogType = "profile" %}{% elif entryType == "project" %}{% set ogType = "article" %}{% else %}{% set ogType = "website" %}{% endif %}
+<meta property="og:type" content="{{ ogType }}">
+<meta property="og:site_name" content="{{ profile.name }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:title" content="{{ pTitle }}">
+<meta property="og:description" content="{{ pDesc }}">
+<meta property="og:url" content="{{ pUrl }}">
+<meta property="og:image" content="{{ pImg }}">
+<meta property="og:image:alt" content="{{ title or profile.name }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ pTitle }}">
+<meta name="twitter:description" content="{{ pDesc }}">
+<meta name="twitter:image" content="{{ pImg }}">
+{%- set person = {
+  "@type": "Person",
+  "@id": site.url ~ "/#person",
+  "name": profile.name,
+  "jobTitle": profile.jobTitle,
+  "url": site.url ~ "/",
+  "email": "mailto:" ~ profile.email,
+  "image": site.url ~ site.ogImage,
+  "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of the West of Scotland" },
+    { "@type": "CollegeOrUniversity", "name": "Tribhuvan University" }
+  ],
+  "knowsAbout": ["Digital marketing", "Social media marketing", "Meta Ads", "Short-form video", "Content planning", "Marketing automation"],
+  "sameAs": [profile.linkedin, profile.instagram, profile.facebook]
+} %}
+{%- if page.url == "/" %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "ProfilePage", "url": site.url ~ "/", "name": pTitle, "mainEntity": person } | jsonld | safe }}</script>
+{%- elif entryType == "vlog" %}
+{%- set yid = video_url | youtubeId %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "VideoObject", "name": title, "description": description or title, "thumbnailUrl": [pImg], "uploadDate": page.date | isoDate, "url": pUrl, "embedUrl": ("https://www.youtube.com/embed/" ~ yid) if yid else video_url, "author": { "@id": site.url ~ "/#person", "@type": "Person", "name": profile.name } } | jsonld | safe }}</script>
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": site.url ~ "/" }, { "@type": "ListItem", "position": 2, "name": "Vlogs", "item": site.url ~ "/vlogs/" }, { "@type": "ListItem", "position": 3, "name": title, "item": pUrl } ] } | jsonld | safe }}</script>
+{%- elif entryType == "project" %}
+{%- set kw = (stack | join(", ")) if (stack and stack.length) else kind %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "CreativeWork", "name": title, "description": pDesc, "url": pUrl, "image": pImg, "creator": person, "keywords": kw } | jsonld | safe }}</script>
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": site.url ~ "/" }, { "@type": "ListItem", "position": 2, "name": "Projects", "item": site.url ~ "/projects/" }, { "@type": "ListItem", "position": 3, "name": title, "item": pUrl } ] } | jsonld | safe }}</script>
+{%- elif title and not noindex %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": site.url ~ "/" }, { "@type": "ListItem", "position": 2, "name": title, "item": pUrl } ] } | jsonld | safe }}</script>
+{%- endif %}

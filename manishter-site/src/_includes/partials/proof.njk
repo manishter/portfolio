@@ -1,0 +1,7 @@
+{#- Screenshots added in the CMS. Expects `proof` = [{ image, caption }] -#}
+{%- set shots = (proof or []) | selectattr("image") -%}
+{%- if shots.length %}
+<div class="proof"><span class="pl">Proof</span>
+  {%- for p in shots %}<figure class="shot" tabindex="0" role="button" title="{{ p.caption }}" aria-label="Enlarge screenshot: {{ p.caption or 'Screenshot' }}"><img src="{{ p.image }}" alt="{{ p.caption or 'Screenshot' }}" loading="lazy"></figure>{% endfor %}
+</div>
+{%- endif %}
