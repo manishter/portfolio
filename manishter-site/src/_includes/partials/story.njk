@@ -1,9 +1,0 @@
-{#- Problem → what I did → what happened. Expects `s` = { problem, did, didLabel, headline, note, text, hTag } -#}
-{%- set ht = s.hTag or "h4" -%}
-<div class="story">
-  <div class="s3"><{{ ht }} class="lbl">Problem</{{ ht }}><p>{{ s.problem }}</p></div>
-  <div class="s3"><{{ ht }} class="lbl">{{ s.didLabel or "What I did" }}</{{ ht }}><p>{{ s.did }}</p></div>
-  <div class="s3 out"><{{ ht }} class="lbl">What happened</{{ ht }}>
-    {%- if s.headline %}<div class="numrow"><b class="num{% if s.headline | length > 6 %} sm{% endif %}" data-count>{{ s.headline }}</b>{% if s.note %}<em class="est">{{ s.note }}</em>{% endif %}</div>{% endif %}
-    <p>{{ s.text }}{% if s.note and not s.headline %} <em class="est">{{ s.note }}</em>{% endif %}</p></div>
-</div>

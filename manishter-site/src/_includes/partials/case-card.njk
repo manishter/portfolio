@@ -1,9 +1,0 @@
-{%- set d = cs.data -%}
-<article class="case rv spot{% if d.featured %} feat{% endif %}" id="{{ cs.page.fileSlug }}">
-  <div class="ch"><div><span class="meta">{{ d.location }}{% if d.employment %} · {{ d.employment }}{% endif %} · {{ d.period }}{% if d.current %} <em class="now">Current</em>{% endif %}</span><h3>{{ d.title }}</h3><p class="role">{{ d.role }}</p></div>
-  {%- if d.skills and d.skills.length %}<div class="tags">{% for t in d.skills %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}</div>
-  {%- set s = { "problem": d.problem, "did": d.did, "headline": d.result_headline, "note": d.result_note, "text": d.result_text, "hTag": "h4" } %}
-  {% include "partials/story.njk" %}
-  {%- set proof = d.proof %}
-  {% include "partials/proof.njk" %}
-</article>
