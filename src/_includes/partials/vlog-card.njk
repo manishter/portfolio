@@ -1,0 +1,7 @@
+{#- Expects `v` (a vlog from collections) -#}
+{%- set vp = v.data.video_url | platformOf(v.data.platform) -%}
+{%- set th = v.data | vlogThumb -%}
+<a class="vcard rv" href="{{ v.url }}" data-p="{{ vp | lower }}">
+  <span class="vthumb">{% if th %}<img src="{{ th }}" alt="" loading="lazy" width="480" height="270">{% else %}<span class="vph" aria-hidden="true">{{ v.data.title | initials }}</span>{% endif %}<i class="vplay" aria-hidden="true"></i><em class="vbadge">{{ vp }}</em></span>
+  <span class="vbody"><time datetime="{{ v.date | isoDate }}">{{ v.date | readableDate }}</time><b>{{ v.data.title }}</b></span>
+</a>

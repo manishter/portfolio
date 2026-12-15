@@ -1,0 +1,25 @@
+{%- set vp = video_url | platformOf(platform) -%}
+{%- set yid = video_url | youtubeId -%}
+{%- set th = { "thumbnail": thumbnail, "video_url": video_url } | vlogThumb -%}
+{%- set crumbs = [{ "name": "Vlogs", "url": "/vlogs/" }, { "name": title }] -%}
+<section class="page-head"><div class="wrap rv">
+  {% include "partials/crumbs.njk" %}
+  <span class="pill"><i></i>{{ vp }} · <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></span>
+  <h1>{{ title }}</h1>
+  {%- if description %}<p class="lead">{{ description }}</p>{% endif %}
+</div></section>
+<section class="vpage"><div class="wrap">
+  <div class="player rv">
+  {%- if yid %}
+    <button type="button" class="yt" data-id="{{ yid }}" data-title="{{ title }}" aria-label="Play video: {{ title }}">{% if th %}<img src="{{ th }}" alt="" width="1280" height="720">{% endif %}<i class="vplay big" aria-hidden="true"></i></button>
+  {%- else %}
+    <a class="ext" href="{{ video_url }}" target="_blank" rel="noopener">{% if th %}<img src="{{ th }}" alt="" loading="lazy">{% endif %}<span class="extl"><i class="vplay" aria-hidden="true"></i>Watch on {{ vp }} ↗</span></a>
+  {%- endif %}
+  </div>
+  {%- if content | trim %}<div class="prose rv">{{ content | safe }}</div>{% endif %}
+  {%- if topics and topics.length %}<div class="chips vtags">{% for t in topics %}<span>#{{ t }}</span>{% endfor %}</div>{% endif %}
+  {%- set others = collections.vlogs | excludeUrl(page.url) | head(3) %}
+  {%- if others.length %}
+  <div class="more-sec"><h2 class="h3">More vlogs</h2><div class="vgrid">{% for v in others %}{% include "partials/vlog-card.njk" %}{% endfor %}</div></div>
+  {%- endif %}
+</div></section>

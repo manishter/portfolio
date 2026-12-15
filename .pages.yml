@@ -1,0 +1,297 @@
+# Pages CMS (https://pagescms.org): the editor panel for this site.
+# Sign in at app.pagescms.org with GitHub, open this repository, and these sections appear.
+# Every save is a commit; GitHub Actions then rebuilds the site in about a minute.
+
+media:
+  input: src/assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: vlogs
+    label: Vlogs
+    type: collection
+    path: src/content/vlogs
+    filename: "{year}-{month}-{day}-{fields.title}.md"
+    view:
+      fields: [title, date, platform, draft]
+      primary: title
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: video_url
+        label: Video link
+        description: Paste the YouTube, Instagram, Facebook or TikTok link. YouTube videos play right on your site.
+        type: string
+        required: true
+      - name: platform
+        label: Platform
+        description: Leave empty to detect it from the link.
+        type: select
+        options:
+          values: [YouTube, Instagram, Facebook, TikTok]
+      - name: thumbnail
+        label: Thumbnail
+        description: Optional for YouTube (taken automatically). Upload one for Instagram, Facebook and TikTok.
+        type: image
+      - name: description
+        label: Short description
+        description: One or two sentences. Shown under the title and used by Google and link previews.
+        type: text
+        required: true
+      - name: topics
+        label: Topics
+        type: string
+        list: true
+      - name: draft
+        label: Draft (hide from the site)
+        type: boolean
+        default: false
+      - name: body
+        label: Notes
+        type: rich-text
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, status, featured, order]
+      primary: title
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: order
+        label: Order
+        description: Lower numbers show first.
+        type: number
+        default: 10
+      - name: featured
+        label: Show on the home page
+        type: boolean
+        default: false
+      - name: status
+        label: Status
+        description: For example Live, In progress, Built or Team project.
+        type: string
+      - name: since
+        label: Live since
+        description: Optional, for example Nov 2026.
+        type: string
+      - name: kind
+        label: Type
+        description: For example Marketing automation, Web tool or Web app.
+        type: string
+      - name: summary
+        label: Card summary
+        description: One or two sentences, results first.
+        type: text
+        required: true
+      - name: description
+        label: Google description
+        description: Optional. One sentence for search results; the summary is used if empty.
+        type: text
+      - name: flow
+        label: Steps shown on the card
+        type: string
+        list: true
+      - name: problem
+        label: Problem
+        type: text
+      - name: built
+        label: What I built
+        type: text
+      - name: result_headline
+        label: Result headline
+        description: A number or short phrase, for example 627, ~40% or In progress. Numbers count up on the page.
+        type: string
+      - name: result_note
+        label: Result label
+        description: For example est. or as of 15 Dec 2026. Keep estimates labelled.
+        type: string
+      - name: result_text
+        label: What happened
+        type: text
+      - name: calls
+        label: Calls I made
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Decision
+            type: string
+          - name: text
+            label: Why
+            type: text
+      - name: stack
+        label: Built with
+        type: string
+        list: true
+      - name: mock
+        label: Card animation
+        type: select
+        options:
+          values:
+            - { value: none, label: "None (uses cover image or initials)" }
+            - { value: telegram, label: "Telegram approval chat" }
+            - { value: postpeek, label: "PostPeek preview" }
+      - name: cover
+        label: Cover image
+        type: image
+      - name: link
+        label: Link
+        type: string
+      - name: link_label
+        label: Link button text
+        type: string
+      - name: proof
+        label: Proof screenshots
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Screenshot
+            type: image
+          - name: caption
+            label: Caption
+            type: string
+      - name: draft
+        label: Draft (hide from the site)
+        type: boolean
+        default: false
+      - name: body
+        label: Longer write-up (optional)
+        type: rich-text
+
+  - name: case-studies
+    label: Case studies
+    type: collection
+    path: src/content/case-studies
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, period, order]
+      primary: title
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Company
+        type: string
+        required: true
+      - name: order
+        label: Order
+        type: number
+        default: 10
+      - name: featured
+        label: Dark highlight card
+        type: boolean
+        default: false
+      - name: current
+        label: Current role
+        type: boolean
+        default: false
+      - name: location
+        label: Location
+        type: string
+      - name: employment
+        label: Employment type
+        description: For example Part-time or Freelance.
+        type: string
+      - name: period
+        label: Dates
+        type: string
+      - name: role
+        label: Role
+        type: string
+      - name: skills
+        label: Skills used
+        type: string
+        list: true
+      - name: problem
+        label: Problem
+        type: text
+      - name: did
+        label: What I did
+        type: text
+      - name: result_headline
+        label: Result headline
+        description: A number or short phrase, for example ~40% or In progress.
+        type: string
+      - name: result_note
+        label: Result label
+        description: For example est. Keep estimates labelled.
+        type: string
+      - name: result_text
+        label: What happened
+        type: text
+      - name: proof
+        label: Proof screenshots
+        description: Hide client budgets and private details before uploading.
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Screenshot
+            type: image
+          - name: caption
+            label: Caption
+            type: string
+      - name: draft
+        label: Draft (hide from the site)
+        type: boolean
+        default: false
+
+  - name: profile
+    label: Profile and contact
+    type: file
+    path: src/_data/profile.json
+    fields:
+      - name: name
+        label: Name
+        type: string
+      - name: jobTitle
+        label: Job title
+        type: string
+      - name: headline
+        label: Home page title for Google
+        type: string
+      - name: description
+        label: Home page description for Google
+        description: About 150 characters.
+        type: text
+      - name: availability
+        label: Availability label
+        type: string
+      - name: lead
+        label: Intro under the headline
+        type: text
+      - name: location
+        label: Location
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: linkedin
+        label: LinkedIn URL
+        type: string
+      - name: instagram
+        label: Instagram URL
+        type: string
+      - name: facebook
+        label: Facebook URL
+        type: string

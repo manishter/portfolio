@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include "partials/seo.njk" %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css?v={{ build.version }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0e0f0c">
+<script>document.documentElement.classList.add('js');addEventListener('error',function(){document.documentElement.classList.remove('js')});</script>
+<script src="/assets/js/main.js?v={{ build.version }}" defer></script>
+</head>
+<body>
+{% include "partials/icons.njk" %}
+{% if page.url == "/" %}<div id="ld" aria-hidden="true"><div><b>manish ter<i></i></b><span></span></div></div>{% endif %}
+<div id="bar" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+{% include "partials/nav.njk" %}
+<main id="top">
+{{ content | safe }}
+{% include "partials/contact.njk" %}
+</main>
+{% include "partials/footer.njk" %}
+{% include "partials/fab.njk" %}
+<div class="toast2" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
