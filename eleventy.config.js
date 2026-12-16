@@ -21,7 +21,10 @@ const platformOf = (url = "", given = "") => {
 const byOrder = (a, b) =>
   (a.data.order ?? 99) - (b.data.order ?? 99) || String(a.data.title).localeCompare(String(b.data.title));
 
+import { HtmlBasePlugin } from "@11ty/eleventy";
+
 export default function (eleventyConfig) {
+  eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
   eleventyConfig.addWatchTarget("src/assets/");
@@ -64,6 +67,10 @@ export default function (eleventyConfig) {
     [...new Set(vlogs.map((v) => platformOf(v.data.video_url, v.data.platform)))]);
 
   return {
+    // On manishter.github.io/portfolio/ the workflow sets PATH_PREFIX=/portfolio/ so every
+    // root link (/assets/..., /projects/...) is rewritten to work there. With the custom
+    // domain (manishter.com.np) it is empty and links stay at the root.
+    pathPrefix: process.env.PATH_PREFIX || "/",
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
     templateFormats: ["njk", "md"],
     htmlTemplateEngine: "njk",
