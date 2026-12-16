@@ -8,7 +8,7 @@
 <title>{{ pTitle }}</title>
 <meta name="description" content="{{ pDesc }}">
 <link rel="canonical" href="{{ pUrl }}">
-{% if noindex or emptyVlogs %}<meta name="robots" content="noindex">{% endif %}
+{% if noindex or emptyVlogs %}<meta name="robots" content="noindex">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{% endif %}
 <meta name="author" content="{{ profile.name }}">
 {%- if entryType == "vlog" %}{% set ogType = "video.other" %}{% elif page.url == "/" %}{% set ogType = "profile" %}{% elif entryType == "project" %}{% set ogType = "article" %}{% else %}{% set ogType = "website" %}{% endif %}
 <meta property="og:type" content="{{ ogType }}">
@@ -19,15 +19,30 @@
 <meta property="og:url" content="{{ pUrl }}">
 <meta property="og:image" content="{{ pImg }}">
 <meta property="og:image:alt" content="{{ title or profile.name }}">
+{%- if pImg == (site.ogImage | absUrl) %}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+{%- endif %}
+{%- if page.url == "/" %}
+<meta property="profile:first_name" content="Manish">
+<meta property="profile:last_name" content="Ter">
+{%- endif %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ pTitle }}">
 <meta name="twitter:description" content="{{ pDesc }}">
 <meta name="twitter:image" content="{{ pImg }}">
+<meta name="twitter:image:alt" content="{{ title or profile.name }}">
+<meta name="format-detection" content="telephone=no">
 {%- set person = {
   "@type": "Person",
   "@id": site.url ~ "/#person",
   "name": profile.name,
+  "givenName": "Manish",
+  "familyName": "Ter",
   "jobTitle": profile.jobTitle,
+  "description": profile.description,
+  "hasOccupation": { "@type": "Occupation", "name": profile.jobTitle, "occupationLocation": { "@type": "City", "name": "London" }, "skills": "Meta Ads, social media marketing, content planning, short-form video, marketing automation" },
   "url": site.url ~ "/",
   "email": "mailto:" ~ profile.email,
   "image": site.url ~ site.ogImage,
@@ -36,10 +51,11 @@
     { "@type": "CollegeOrUniversity", "name": "University of the West of Scotland" },
     { "@type": "CollegeOrUniversity", "name": "Tribhuvan University" }
   ],
-  "knowsAbout": ["Digital marketing", "Social media marketing", "Meta Ads", "Short-form video", "Content planning", "Marketing automation"],
-  "sameAs": [profile.linkedin, profile.instagram, profile.facebook]
+  "knowsAbout": ["Digital marketing", "Social media marketing", "Meta Ads", "Facebook advertising", "Instagram marketing", "Short-form video", "Content planning", "Content creation", "Marketing automation", "Shopify", "SEO"],
+  "sameAs": [profile.linkedin, profile.instagram, profile.facebook, profile.github]
 } %}
 {%- if page.url == "/" %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "WebSite", "@id": site.url ~ "/#website", "url": site.url ~ "/", "name": profile.name, "alternateName": ["Manish Ter Portfolio", "manishter"], "description": profile.description, "inLanguage": "en-GB", "publisher": { "@id": site.url ~ "/#person" } } | jsonld | safe }}</script>
 <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "ProfilePage", "url": site.url ~ "/", "name": pTitle, "mainEntity": person } | jsonld | safe }}</script>
 {%- elif entryType == "vlog" %}
 {%- set yid = video_url | youtubeId %}
