@@ -1,6 +1,6 @@
 ---
 title: TempMail Pro
-order: 3
+order: 1
 featured: true
 status: Live
 since: Dec 2026

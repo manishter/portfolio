@@ -1,5 +1,6 @@
 ---
 title: EduResult
+draft: true
 order: 3
 featured: false
 status: Built

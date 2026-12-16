@@ -1,5 +1,6 @@
 ---
 title: Hospital Management System
+draft: true
 order: 4
 featured: false
 status: Team project
