@@ -125,6 +125,29 @@ if(counters.length&&!reduce&&'IntersectionObserver' in window){
  counters.forEach(el=>{const full=el.textContent.trim(),m=parse(full);if(!m)return;el.dataset.full=full;el.textContent=m[1]+'0'+m[3];cio.observe(el)});
 }
 
+/* Projects carousel: loops on its own, pauses on hover */
+(()=>{const box=$('#pjc'),tr=$('#pjt');if(!box||!tr)return;
+ const orig=[...tr.children],n=orig.length;if(!n)return;
+ const perView=()=>innerWidth<=640?1:innerWidth<=960?2:3;
+ // copy the set until there is enough to loop smoothly
+ let sets=1;while(tr.children.length<Math.max(perView()*2,n*2)||sets<2){orig.forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.querySelectorAll('a,button').forEach(a=>a.tabIndex=-1);tr.appendChild(k)});sets++}
+ let i=0,timer=null,paused=false;
+ const step=()=>{const c=tr.children[0];return c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||16)};
+ const go=(to,anim=true)=>{i=to;tr.style.transition=anim&&!reduce?'transform .7s cubic-bezier(.65,0,.35,1)':'none';tr.style.transform=`translateX(${-i*step()}px)`};
+ tr.addEventListener('transitionend',()=>{if(i>=n){go(i-n,false)}else if(i<0){go(i+n,false)}});
+ const next=()=>{if(i>=n){go(i-n,false);void tr.offsetWidth}go(i+1)},prev=()=>{if(i<=0){go(i+n,false);void tr.offsetWidth}go(i-1)};
+ const play=()=>{clearInterval(timer);if(!reduce&&!paused)timer=setInterval(next,3500)};
+ $('#pjnext')?.addEventListener('click',()=>{next();play()});
+ $('#pjprev')?.addEventListener('click',()=>{prev();play()});
+ ['pointerenter','focusin'].forEach(ev=>box.addEventListener(ev,()=>{paused=true;clearInterval(timer)}));
+ ['pointerleave','focusout'].forEach(ev=>box.addEventListener(ev,()=>{paused=false;play()}));
+ let sx=null;box.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+ box.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){dx<0?next():prev();play()}sx=null});
+ addEventListener('resize',()=>go(i,false));
+ document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):play());
+ play();
+})();
+
 /* Reveal on scroll */
 const rv=$$('.rv');
 rv.forEach(e=>{const sib=[...e.parentElement.children].filter(x=>x.classList.contains('rv'));const i=sib.indexOf(e);if(i>0&&!e.closest('.hero'))e.style.transitionDelay=(Math.min(i,4)*.09)+'s'});
