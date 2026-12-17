@@ -1,5 +1,5 @@
 {#- Expects `pr` (a project from collections) -#}
-<article class="pc rv spot tilt">
+<article class="pc{% if not noReveal %} rv{% endif %} spot tilt">
   {% include "partials/project-visual.njk" %}
   <span class="kind">{{ pr.data.status }}{% if pr.data.since %} since {{ pr.data.since }}{% endif %} · {{ pr.data.kind }}</span>
   <h3><a href="{{ pr.url }}">{{ pr.data.title }}</a></h3>
@@ -7,5 +7,9 @@
   {%- if pr.data.flow and pr.data.flow.length %}
   <div class="fl">{% for f in pr.data.flow %}{% if not loop.first %}<i>→</i>{% endif %}<span>{{ f }}</span>{% endfor %}</div>
   {%- endif %}
-  <a class="rm" href="{{ pr.url }}">Read the case study <b>→</b></a>
+  <div class="pl2">
+    <a class="rm" href="{{ pr.url }}">Case study <b>→</b></a>
+    {%- if pr.data.link %}<a class="rm" href="{{ pr.data.link }}" target="_blank" rel="noopener">Live demo <b>↗</b></a>{% endif %}
+    {%- if pr.data.github %}<a class="rm" href="{{ pr.data.github }}" target="_blank" rel="noopener">GitHub <b>↗</b></a>{% endif %}
+  </div>
 </article>

@@ -1,5 +1,6 @@
 {#- Expects `pr` with pr.data.mock / cover / title -#}
 {%- if pr.data.mock == "telegram" %}{% include "partials/mocks/telegram.njk" %}
 {%- elif pr.data.mock == "postpeek" %}{% include "partials/mocks/postpeek.njk" %}
+{%- elif pr.data.screenshot %}<div class="pm pm-img pm-shot"><img src="{{ pr.data.screenshot }}" alt="Screenshot of {{ pr.data.title }}" loading="lazy"></div>
 {%- elif pr.data.cover %}<div class="pm pm-img"><img src="{{ pr.data.cover }}" alt="{{ pr.data.title }}" loading="lazy"></div>
 {%- else %}<div class="pm pm-tile" aria-hidden="true"><b>{{ pr.data.title | initials }}</b></div>{% endif %}
