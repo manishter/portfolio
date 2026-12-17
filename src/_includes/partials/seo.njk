@@ -1,5 +1,5 @@
 {#- Search and social tags for every page. Pages can set: title, description, ogImage, noindex. -#}
-{%- set pTitle = (title ~ " | " ~ profile.name) if title else (profile.name ~ " | " ~ profile.headline) -%}
+{%- set pTitle = seoTitle or ((title ~ " | " ~ profile.name) if title else (profile.name ~ " | " ~ profile.headline)) -%}
 {%- set pDesc = description or summary or profile.description -%}
 {%- set pUrl = site.url ~ page.url -%}
 {%- set vlogThumbUrl = ({ "thumbnail": thumbnail, "video_url": video_url } | vlogThumb) if entryType == "vlog" else "" -%}
@@ -42,7 +42,7 @@
   "familyName": "Ter",
   "jobTitle": profile.jobTitle,
   "description": profile.description,
-  "hasOccupation": { "@type": "Occupation", "name": profile.jobTitle, "occupationLocation": { "@type": "City", "name": "London" }, "skills": "Meta Ads, social media marketing, content planning, short-form video, marketing automation" },
+  "hasOccupation": { "@type": "Occupation", "name": profile.jobTitle, "occupationLocation": { "@type": "City", "name": "London" }, "skills": "Meta Ads, campaign strategy, audience targeting, social media marketing, content creation, short-form video, Canva, CapCut, marketing automation" },
   "url": site.url ~ "/",
   "email": "mailto:" ~ profile.email,
   "image": site.url ~ site.ogImage,
@@ -51,7 +51,7 @@
     { "@type": "CollegeOrUniversity", "name": "University of the West of Scotland" },
     { "@type": "CollegeOrUniversity", "name": "Tribhuvan University" }
   ],
-  "knowsAbout": ["Digital marketing", "Social media marketing", "Meta Ads", "Facebook advertising", "Instagram marketing", "Short-form video", "Content planning", "Content creation", "Marketing automation", "Shopify", "SEO"],
+  "knowsAbout": ["Digital marketing", "Campaign strategy", "Audience targeting", "Canva", "CapCut", "Social media marketing", "Meta Ads", "Facebook advertising", "Instagram marketing", "Short-form video", "Content planning", "Content creation", "Marketing automation", "Shopify", "SEO"],
   "sameAs": [profile.linkedin, profile.instagram, profile.facebook, profile.github]
 } %}
 {%- if page.url == "/" %}
