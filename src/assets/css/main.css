@@ -444,3 +444,28 @@ section{padding:90px 0}
 .empty b{display:block;font:600 28px "Inter Tight",sans-serif;letter-spacing:-.03em;margin-bottom:8px}
 .empty p{color:var(--mute);margin:0}.empty a{color:var(--ink);font-weight:600}
 .ppage .s3{background:var(--card)}.ppage .s3.out{background:var(--lime)}
+
+/* real app screenshots */
+.pm-shot img{object-position:top center}
+.sk2.sk3{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px}
+.sk2.sk2b{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+@media(max-width:960px){.sk2.sk3,.sk2.sk2b{grid-template-columns:1fr}}
+.pl2{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:auto}
+
+/* Projects carousel: small cards that slide on their own */
+.pjc{overflow:hidden;margin:0 -4px;padding:4px}
+.pjt{display:flex;gap:16px;will-change:transform}
+.pjt>.pc{flex:0 0 calc((100% - 32px)/3);padding:10px 10px 22px;border-radius:26px}
+.pjt .pm{min-height:0;aspect-ratio:16/10;padding:0;margin-bottom:16px;border-radius:18px}
+.pjt .pc h3{font-size:clamp(20px,1.9vw,24px);margin:8px 0 6px}
+.pjt .pc p{font-size:14.5px;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pjt .kind{font-size:12.5px}
+.pjt .fl{display:none}
+.pjt .pl2{gap:0 16px}.pjt .rm{margin-top:8px;font-size:14px}.pjt .rm b{width:24px;height:24px;font-size:11px}
+.pjt>.pc>*:not(.pm){padding-left:8px;padding-right:8px}
+.pjnav{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.pjb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font-size:18px;cursor:pointer;transition:background .2s,color .2s}
+.pjb:hover{background:var(--ink);color:var(--lime)}
+.pjmore{margin-top:-44px}
+@media(max-width:960px){.pjt>.pc{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:640px){.pjt>.pc{flex-basis:82%}.pjmore{margin-top:16px}}
