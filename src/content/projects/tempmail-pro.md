@@ -7,6 +7,7 @@ since: Dec 2026
 kind: Web tool
 mock: none
 cover: /assets/uploads/tempmail-pro.png
+screenshot: /assets/uploads/tempmail-pro-screenshot.jpg
 summary: A free temporary email that catches your OTP codes. One click for an inbox, 40+ domains, up to 5 inboxes at once.
 description: 'TempMail Pro is a free disposable email web app: one-click inbox, automatic OTP and verification-link detection, 40+ domains and up to 5 inboxes at once.'
 flow:
@@ -34,6 +35,7 @@ stack:
 - PWA
 - GitHub Pages
 link: https://manishter.github.io/tempmail/
+github: https://github.com/manishter/tempmail
 link_label: Try TempMail Pro
 proof: []
 ---
