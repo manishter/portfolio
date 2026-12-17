@@ -3,6 +3,7 @@ title: TempMail Pro
 order: 1
 featured: true
 status: Live
+seoTitle: "TempMail Pro: Free Temp Email with OTP Capture | Manish Ter"
 since: Dec 2026
 kind: Web tool
 mock: none

@@ -3,13 +3,14 @@ title: .com.np Cover Letter Generator
 order: 2
 featured: true
 status: Live
+seoTitle: "Free .com.np Cover Letter Generator | Manish Ter"
 since: Dec 2026
 kind: Web tool
 mock: none
 cover: /assets/uploads/com-np-cover-letter.png
 screenshot: /assets/uploads/com-np-cover-letter-screenshot.jpg
 summary: A free tool that writes the signed cover letter Nepal's .np registry asks for. Five fields, and you get a ready-to-sign letter in under a minute.
-description: 'A free .com.np cover letter generator: fill in five fields and get a correctly addressed, ready-to-sign .np domain registration letter to print, copy or save as a JPG.'
+description: 'Free .com.np cover letter generator: fill in five fields and get a ready-to-sign .np domain registration letter to print, copy or save as a JPG.'
 flow:
 - Five fields
 - Letter written
