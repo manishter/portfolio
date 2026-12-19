@@ -18,6 +18,6 @@ problem: SAB's clients needed Facebook campaigns aimed at the right people and c
 did: 'Planned and managed Meta ad campaigns: audience targeting, budget allocation and changes based on Meta Ads insights. Made short videos in CapCut, AI video with Veo 3 and designs in Canva, and sent campaign reports straight to clients.'
 result_headline: ~40%
 result_note: est.
-result_text: rise in organic Facebook post reach over Oct–Dec 2025, and promoted from Assistant to Specialist in six months.
+result_text: rise in Facebook reach from the Meta ad campaigns I ran over Oct–Dec 2025, and promoted from Assistant to Specialist in six months.
 proof: []
 ---

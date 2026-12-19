@@ -10,7 +10,7 @@ mock: none
 cover: /assets/uploads/com-np-cover-letter.png
 screenshot: /assets/uploads/com-np-cover-letter-screenshot.jpg
 summary: A free tool that writes the signed cover letter Nepal's .np registry asks for. Five fields, and you get a ready-to-sign letter in under a minute.
-description: 'Free .com.np cover letter generator: fill in five fields and get a ready-to-sign .np domain registration letter to print, copy or save as a JPG.'
+description: 'Applying for a free .np domain? Enter five details to get a correctly addressed letter to the Hostmaster. Print and sign it, copy the text or save it as a JPG.'
 flow:
 - Five fields
 - Letter written

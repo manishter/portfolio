@@ -7,7 +7,7 @@
 <section class="ct" id="contact"><div class="wrap"><div class="cb rv">
   <span class="pill"><i></i>{{ profile.availability }}</span>
   <h2>Still scrolling? Let's talk.</h2>
-  <p>Based in {{ profile.location }}. Pick your favourite way to say hi.</p>
+  <p>Based in {{ profile.location }}. Rates on request. Pick your favourite way to say hi.</p>
   <div class="dock" id="dock">
     {%- for l in links %}
     <a class="dk" href="{{ l.href }}"{% if l.copy %} data-copy="{{ l.copy }}"{% else %} target="_blank" rel="noopener"{% endif %} aria-label="{{ l.al }}" style="--i:{{ loop.index0 }}"><span class="tip">{{ l.tip }}</span><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-{{ l.ic }}"/></svg></span><span class="lab">{{ l.lab }}</span></a>

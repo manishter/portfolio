@@ -479,3 +479,6 @@ section{padding:90px 0}
 .cb .mail{margin-top:18px}
 .cb::after{width:360px;height:360px;bottom:-200px}
 .ft{padding:28px 0 24px}
+
+/* Mobile: show the whole project screenshot instead of cropping it */
+@media(max-width:600px){.pc .pm-shot{min-height:0;aspect-ratio:1280/760}}
