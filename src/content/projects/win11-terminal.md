@@ -53,4 +53,4 @@ Hacker Green is the default. Matrix, Amber CRT, Cyber Blue and Red Team are one 
 2. Download `win11_terminal.pyw` from [the GitHub page](https://github.com/manishter/win11-terminal).
 3. Double-click the file.
 
-It needs Windows 10 version 1809 or newer, or Windows 11. The screenshots here were taken with the app running on Linux, so the tabs show Bash and Python. On Windows it opens Command Prompt.
+It needs Windows 10 version 1809 or newer, or Windows 11. The screenshots here were taken on Windows 10.
