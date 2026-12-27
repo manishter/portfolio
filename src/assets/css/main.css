@@ -482,3 +482,4 @@ section{padding:90px 0}
 
 /* Mobile: show the whole project screenshot instead of cropping it */
 @media(max-width:600px){.pc .pm-shot{min-height:0;aspect-ratio:1280/760}}
+@media(max-width:600px){.pvis .pm-img{min-height:0;aspect-ratio:1200/630;border-radius:24px}}
