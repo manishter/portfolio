@@ -69,8 +69,8 @@
 {%- set personRef = { "@type": "Person", "@id": site.url ~ "/#person", "name": profile.name, "url": site.url ~ "/" } %}
 {%- if kind == "Web tool" and link %}
 <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "WebApplication", "name": title, "description": pDesc, "url": link, "mainEntityOfPage": pUrl, "image": pImg, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "creator": personRef, "sameAs": [github] if github else [], "keywords": kw } | jsonld | safe }}</script>
-{%- elif kind == "Desktop app" and github %}
-<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "SoftwareApplication", "name": title, "description": pDesc, "url": pUrl, "downloadUrl": github, "image": pImg, "applicationCategory": "DeveloperApplication", "operatingSystem": os or "Windows", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }, "creator": personRef, "sameAs": [github], "keywords": kw } | jsonld | safe }}</script>
+{%- elif os and github %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "SoftwareApplication", "name": title, "description": pDesc, "url": pUrl, "downloadUrl": github, "image": pImg, "applicationCategory": "UtilitiesApplication" if kind == "Windows tool" else "DeveloperApplication", "operatingSystem": os or "Windows", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }, "creator": personRef, "sameAs": [github], "keywords": kw } | jsonld | safe }}</script>
 {%- else %}
 <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "CreativeWork", "name": title, "description": pDesc, "url": pUrl, "image": pImg, "creator": personRef, "keywords": kw } | jsonld | safe }}</script>
 {%- endif %}
